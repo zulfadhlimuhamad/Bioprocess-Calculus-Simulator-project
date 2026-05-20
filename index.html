@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bioprocess Calculus: Nata de Coco Fermentation Rate</title>
+    <!-- Tailwind CSS for modern layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for beautiful interactive charting -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- KaTeX for crisp mathematical formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <!-- FontAwesome for engaging Agro-tech icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-emerald-500 p-2.5 rounded-xl shadow-inner flex items-center justify-center">
+                    <i class="fa-solid fa-flask-vial text-white text-2xl"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold tracking-wider text-emerald-300 uppercase block">Agro-Product Technology (SFP)</span>
+                    <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">Bioprocess Calculus Simulator</h1>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2 bg-emerald-950/40 px-4 py-2 rounded-lg border border-emerald-700/30 text-xs sm:text-sm">
+                <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-pulse inline-block mr-1"></span>
+                <span>Malaysia Agro-Bioscience Education Portal</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-6 sm:px-6 lg:px-8 flex flex-col gap-6">
+        
+        <!-- Scenario Briefing Card & Math Reference -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Context & Scenario Info -->
+            <div class="lg:col-span-7 bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center space-x-2 text-emerald-700 font-bold text-sm uppercase mb-2">
+                        <i class="fa-solid fa-seedling"></i>
+                        <span>Malaysian Agro-Industrial Application</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-3">
+                        Nata de Coco Cellulose Synthesis Kinetics
+                    </h2>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        In Malaysian agro-processing, <strong class="text-slate-800">Nata de Coco</strong> is a highly popular high-fiber dessert produced via the fermentation of coconut water (<em>air kelapa</em>) by the acetic acid bacterium <strong class="text-emerald-700 font-semibold">Acetobacter xylinum</strong>. As an Agro-Product Technology student, optimization of this fermentation process is key to commercial scaling.
+                    </p>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        The bacterial colony synthesizes a nanofibrillar cellulose pellicle at the air-medium interface. This biomass accumulation follows a classical bio-kinetic sigmoid (logistic) growth curve. By applying the **derivative** $f'(x)$ of this curve, we determine the **instantaneous rate of cellulose synthesis (mm/day)**. This rate tells us exactly when bacterial productivity peaks and when depletion of carbon/nitrogen sources initiates.
+                    </p>
+                </div>
+                
+                <div class="border-t border-slate-100 pt-4 mt-2">
+                    <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Academic & Literature Data Sources:</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-500">
+                        <div class="flex items-start space-x-1.5">
+                            <i class="fa-solid fa-book-open text-emerald-600 mt-0.5"></i>
+                            <span><em>MARDI Manual Teknologi Pengolahan Nata de Coco (Malaysian Agricultural Research and Development Institute)</em></span>
+                        </div>
+                        <div class="flex items-start space-x-1.5">
+                            <i class="fa-solid fa-globe text-emerald-600 mt-0.5"></i>
+                            <span><em>Journal of Tropical Agriculture and Food Science (JTAFS) - Kinetic Modeling of Bacterial Cellulose</em></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Math and Derivative Model Formula -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 to-slate-850 text-white p-6 rounded-2xl shadow-lg border border-slate-800 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-emerald-400 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-square-root-variable text-white"></i> Math Model & Derivative Formula
+                    </h3>
+                    
+                    <!-- Logistic Formula f(x) -->
+                    <div class="mb-5 bg-slate-800/60 p-3.5 rounded-xl border border-slate-700/50">
+                        <span class="text-xs text-slate-400 block font-semibold mb-1 uppercase tracking-wider">Pellicle Thickness Function, f(x)</span>
+                        <div id="math-fx" class="text-lg py-1 flex justify-center text-teal-300"></div>
+                        <p class="text-[11px] text-slate-400 mt-1.5 leading-snug">
+                            Where <strong class="text-white">L</strong> is maximum carrying capacity (mm), <strong class="text-white">k</strong> is specific growth rate constant, and <strong class="text-white">x₀</strong> is the lag-phase inflection point (days).
+                        </p>
+                    </div>
+
+                    <!-- Derivative Formula f'(x) -->
+                    <div class="bg-slate-800/60 p-3.5 rounded-xl border border-slate-700/50">
+                        <span class="text-xs text-slate-400 block font-semibold mb-1 uppercase tracking-wider">Growth Rate Derivative, f'(x) (Instantaneous Slope)</span>
+                        <div id="math-dfx" class="text-lg py-1 flex justify-center text-amber-300"></div>
+                        <p class="text-[11px] text-slate-400 mt-1.5 leading-snug">
+                            Represents the speed of cellulose synthesis at any specific day <strong class="text-white">x</strong>. This derivative can also be expressed biologically as: <span class="text-amber-200" id="math-dfx-alt"></span>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-[10px] text-slate-500 mt-4 text-right italic">
+                    Calculus helps food technologists time the harvest perfectly before quality degrades.
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Interactive Simulator Core -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- Controls & Settings Panel (Left/Top) -->
+            <div class="lg:col-span-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between gap-6">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-emerald-600"></i> Fermentation Parameters
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-5 leading-normal">
+                        Tweak the bio-physicochemical factors to simulate different fermentation runs (e.g. ambient temperatures, carbon source variations like brown sugar vs. juice).
+                    </p>
+
+                    <!-- Control Inputs -->
+                    <div class="space-y-5">
+                        <!-- Carrying Capacity L -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="param-L" class="text-xs font-bold text-slate-700 uppercase flex items-center gap-1.5">
+                                    <i class="fa-solid fa-arrows-up-down text-emerald-600"></i> Max Thickness (L)
+                                </label>
+                                <span id="val-L" class="text-sm font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100">15.0 mm</span>
+                            </div>
+                            <input type="range" id="param-L" min="8" max="22" step="0.5" value="15.0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                            <span class="text-[10px] text-slate-400 block mt-1">Dictated by nutrient broth concentration & container surface area.</span>
+                        </div>
+
+                        <!-- Specific Growth Constant k -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="param-k" class="text-xs font-bold text-slate-700 uppercase flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bolt text-emerald-600"></i> Growth Coefficient (k)
+                                </label>
+                                <span id="val-k" class="text-sm font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100">0.50</span>
+                            </div>
+                            <input type="range" id="param-k" min="0.2" max="0.9" step="0.05" value="0.50" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                            <span class="text-[10px] text-slate-400 block mt-1">Influenced by temperature (optimum is 28°C–32°C in Malaysia) and pH.</span>
+                        </div>
+
+                        <!-- Midpoint Inflection Point x0 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="param-x0" class="text-xs font-bold text-slate-700 uppercase flex items-center gap-1.5">
+                                    <i class="fa-solid fa-calendar-day text-emerald-600"></i> Lag Phase End (x₀)
+                                </label>
+                                <span id="val-x0" class="text-sm font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100">6.0 Days</span>
+                            </div>
+                            <input type="range" id="param-x0" min="3" max="9" step="0.5" value="6.0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                            <span class="text-[10px] text-slate-400 block mt-1">Day of fastest growth. Highly dependent on starter culture vigor (Acetobacter activity).</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guidance tip for interactivity -->
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <i class="fa-solid fa-circle-info text-amber-600"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h4 class="text-xs font-bold text-amber-900 uppercase">How to Interact:</h4>
+                            <p class="text-xs text-amber-800 mt-1 leading-relaxed">
+                                <strong>Click any point directly on the graph</strong> or slide the Day Selector below to calculate the derivative $f'(x)$ (the synthesis speed) at that biological stage!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graph Area & Output (Right/Bottom) -->
+            <div class="lg:col-span-8 bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-emerald-600"></i> 14-Day Nata de Coco Growth Profile
+                        </h3>
+                        <span class="text-xs bg-slate-100 px-2.5 py-1 rounded-full text-slate-600 font-medium">Click chart to read derivative</span>
+                    </div>
+
+                    <!-- Chart Container -->
+                    <div class="relative w-full h-[300px] sm:h-[350px]">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Slider Day Selector helper for touch/quick analysis -->
+                <div class="mt-4 pt-4 border-t border-slate-100">
+                    <div class="flex items-center gap-4">
+                        <label for="day-selector" class="text-xs font-bold text-slate-700 uppercase whitespace-nowrap">
+                            Select Fermentation Day:
+                        </label>
+                        <input type="range" id="day-selector" min="0" max="14" step="0.1" value="6.0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                        <span id="day-display" class="bg-slate-100 text-slate-800 px-3 py-1 rounded-lg text-sm font-bold border border-slate-200 shadow-sm min-w-[50px] text-center">6.0</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Live Mathematical & Biological Output Panel -->
+        <section class="bg-gradient-to-r from-emerald-950 to-teal-950 rounded-2xl p-6 text-white shadow-lg border border-emerald-800">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                
+                <!-- Dynamic Calculations -->
+                <div class="md:col-span-5 border-b md:border-b-0 md:border-r border-teal-800/40 pb-6 md:pb-0 md:pr-6 flex flex-col gap-4">
+                    <h3 class="text-emerald-400 font-bold tracking-wider text-xs uppercase flex items-center gap-1.5">
+                        <i class="fa-solid fa-calculator"></i> Real-time Calculus Read-out (Day <span id="calc-day-val">6.0</span>)
+                    </h3>
+                    
+                    <div class="grid grid-cols-2 gap-4 mt-2">
+                        <!-- f(x) value -->
+                        <div class="bg-teal-900/30 p-4 rounded-xl border border-teal-800/30">
+                            <span class="text-teal-300 text-[11px] font-semibold uppercase block">Pellicle Thickness, f(x)</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-3xl font-black text-white" id="out-fx">7.50</span>
+                                <span class="text-xs text-slate-300">mm</span>
+                            </div>
+                            <span class="text-[10px] text-teal-400 block mt-1 font-medium">Calculated accumulation</span>
+                        </div>
+
+                        <!-- f'(x) value -->
+                        <div class="bg-amber-950/30 p-4 rounded-xl border border-amber-800/30">
+                            <span class="text-amber-400 text-[11px] font-semibold uppercase block">Synthesis Rate, f'(x)</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span class="text-3xl font-black text-white" id="out-dfx">1.88</span>
+                                <span class="text-xs text-amber-400 font-bold">mm/day</span>
+                            </div>
+                            <span class="text-[10px] text-amber-300 block mt-1 font-medium">Instantaneous Growth Rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Biological Layman Explanation of Derivative -->
+                <div class="md:col-span-7 flex flex-col gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-emerald-800 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Biological Phase</span>
+                        <span class="font-bold text-sm tracking-wide text-teal-300" id="bio-phase-name">Log (Exponential) Phase</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1" id="layman-headline">
+                        Bacterial activity is at peak velocity!
+                    </h4>
+                    <p class="text-xs text-slate-300 leading-relaxed" id="layman-desc">
+                        At this point, Acetobacter xylinum are consuming sucrose actively, synthesizing thick cellulose microfiber chains. The derivative value represents how fast the cellulose sheet thickens today. Growth is running at optimal capacity.
+                    </p>
+                    
+                    <div class="mt-2 text-xs bg-teal-950/50 p-2.5 rounded-lg border border-teal-900/60 text-emerald-200 italic flex items-start gap-1.5">
+                        <i class="fa-solid fa-quote-left text-teal-600 mt-0.5"></i>
+                        <span>Layman Translation: "A derivative of <strong class="text-amber-300" id="layman-sub-rate">1.88 mm/day</strong> means that if this exact pace continues, the nata layer will be exactly <strong class="text-white" id="layman-sub-growth">1.88 mm thicker</strong> by tomorrow same time."</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Educational Insights -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="text-emerald-700 bg-emerald-50 w-8 h-8 rounded-lg flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-chart-area text-lg"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-1.5">1. The Tangent Line Visualization</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Notice the orange line touching the graph. That is the **tangent line** at the selected day. The slope of this line is exactly equal to the derivative $f'(x)$. A steeper slope means highly rapid bacterial production.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="text-emerald-700 bg-emerald-50 w-8 h-8 rounded-lg flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-vial-circle-check text-lg"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-1.5">2. Pinpointing Max Productivity</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        In bioprocess design, we look for where the derivative value $f'(x)$ is highest. This is the **inflection point** (Day $x_0$). By monitoring parameters, we can maximize this rate to complete batches quicker.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="text-emerald-700 bg-emerald-50 w-8 h-8 rounded-lg flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-hourglass-end text-lg"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm mb-1.5">3. Plateau Phase Detection</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        When the derivative $f'(x)$ approaches 0, cells have consumed almost all glucose or nutrients. Growth is flat. Harvesting at this exact time preserves food quality and prevents mold contamination.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 text-xs py-8 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>© 2026 Malaysia Agro-Bioscience Education Interactive. Created for Agro-Product Technology Undergraduate Studies.</p>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="hover:text-white transition-colors duration-200">Calculus 101</a>
+                <span class="text-slate-800">|</span>
+                <a href="#" class="hover:text-white transition-colors duration-200">Bioprocess Modeling</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core Application Script -->
+    <script>
+        // Mathematical parameters state (Default values)
+        let L = 15.0; // Max thickness
+        let k = 0.50; // Growth constant
+        let x0 = 6.0; // Midpoint inflection
+        let selectedDay = 6.0; // Currently inspected point on curve
+
+        // Chart reference
+        let growthChart;
+
+        // Mathematical helper functions
+        // Logistic Equation f(x)
+        function f(x) {
+            return L / (1 + Math.exp(-k * (x - x0)));
+        }
+
+        // Derivative Equation f'(x)
+        function df(x) {
+            const expTerm = Math.exp(-k * (x - x0));
+            return (L * k * expTerm) / Math.pow(1 + expTerm, 2);
+        }
+
+        // Alternative form of derivative: f'(x) = k * f(x) * (1 - f(x)/L)
+        // Highly insightful in population ecology / bacterial growth
+
+        // Generate data points for 0 to 14 days
+        function generateCurveData() {
+            const days = [];
+            const thickness = [];
+            for (let day = 0; day <= 14; day += 0.2) {
+                days.push(parseFloat(day.toFixed(2)));
+                thickness.push(parseFloat(f(day).toFixed(3)));
+            }
+            return { days, thickness };
+        }
+
+        // Generate points for the Tangent Line at dynamic point 'a'
+        function generateTangentData(a) {
+            const points = [];
+            const m = df(a); // Slope (Derivative) at day a
+            const ya = f(a); // y-value at day a
+
+            // We plot tangent from a - 2.5 to a + 2.5 for a perfect visualization block
+            const startX = Math.max(0, a - 2.5);
+            const endX = Math.min(14, a + 2.5);
+
+            for (let x = 0; x <= 14; x += 0.2) {
+                if (x >= startX && x <= endX) {
+                    // Line equation: y = m(x - a) + y_a
+                    const y = m * (x - a) + ya;
+                    points.push({ x: parseFloat(x.toFixed(2)), y: parseFloat(y.toFixed(3)) });
+                } else {
+                    points.push({ x: parseFloat(x.toFixed(2)), y: null }); // Hide outside range
+                }
+            }
+            return points;
+        }
+
+        // Biological interpretation compiler based on the selected day and derivative value
+        function getBiologicalAssessment(day, rate) {
+            let phase = "";
+            let headline = "";
+            let description = "";
+
+            if (day < x0 - 1.5) {
+                phase = "Lag Phase (Acclimation)";
+                headline = "Bacterial cell network structure is coordinating.";
+                description = "During this initial stage, the Acetobacter xylinum cells are adjusting to the acidic coconut water environment. Growth is slow (derivative is low) as cells prepare enzymatically to link glucose subunits together to weave the nano-cellulose fibers.";
+            } else if (day >= x0 - 1.5 && day <= parseFloat(x0) + 1.5) {
+                phase = "Log / Exponential Phase (Max Velocity)";
+                headline = "Nano-cellulose production is at peak acceleration!";
+                description = "Nutrient density (sugar and minerals) is abundant, and the pH is highly optimized. The derivative curve hits its highest heights, meaning the cellulose pellicle layer is growing thick at maximum rate per day. This is the optimal metabolic conversion window.";
+            } else if (day > parseFloat(x0) + 1.5 && day <= 12.0) {
+                phase = "Decelerating/Transition Phase (Resource Warning)";
+                headline = "Fermentation slows down as nutrients diminish.";
+                description = "Sugar reserves are beginning to drop and the acidic byproduct of fermentation inhibits bacterial vigor. Although the pellicle sheet continues to grow (thickness value is high), the daily speed of synthesis (the derivative value) has entered a steep decline.";
+            } else {
+                phase = "Stationary / Harvest Phase (Equilibrium)";
+                headline = "Biomass growth has halted. Ideal harvesting window.";
+                description = "The carbon sources in coconut water are spent. Cellular division is static. The derivative f'(x) is close to 0 mm/day, showing no further thick growth. Harvesting the Nata de Coco immediately protects it from structural deterioration and secondary yeast spoilage.";
+            }
+
+            return { phase, headline, description };
+        }
+
+        // Math formula updater using KaTeX
+        function updateMathFormulas() {
+            try {
+                // LaTeX formatted equations with live updated values
+                const L_val = parseFloat(L).toFixed(1);
+                const k_val = parseFloat(k).toFixed(2);
+                const x0_val = parseFloat(x0).toFixed(1);
+
+                katex.render(`f(x) = \\frac{${L_val}}{1 + e^{-${k_val}(x - ${x0_val})}}`, document.getElementById('math-fx'), {
+                    throwOnError: false
+                });
+
+                katex.render(`f'(x) = \\frac{${L_val} \\cdot ${k_val} \\cdot e^{-${k_val}(x - ${x0_val})}}{(1 + e^{-${k_val}(x - ${x0_val})})^2}`, document.getElementById('math-dfx'), {
+                    throwOnError: false
+                });
+
+                katex.render(`k \\cdot f(x) \\cdot (1 - \\frac{f(x)}{L})`, document.getElementById('math-dfx-alt'), {
+                    throwOnError: false
+                });
+            } catch (err) {
+                console.error("KaTeX rendering error: ", err);
+            }
+        }
+
+        // Main UI Dynamic update loop
+        function updateUI() {
+            // Update labels
+            document.getElementById('val-L').innerText = `${parseFloat(L).toFixed(1)} mm`;
+            document.getElementById('val-k').innerText = `${parseFloat(k).toFixed(2)}`;
+            document.getElementById('val-x0').innerText = `${parseFloat(x0).toFixed(1)} Days`;
+            
+            document.getElementById('day-display').innerText = parseFloat(selectedDay).toFixed(1);
+            document.getElementById('calc-day-val').innerText = parseFloat(selectedDay).toFixed(1);
+
+            // Compute math
+            const thickness = f(selectedDay);
+            const rate = df(selectedDay);
+
+            // Update calculation elements
+            document.getElementById('out-fx').innerText = thickness.toFixed(2);
+            document.getElementById('out-dfx').innerText = rate.toFixed(2);
+
+            // Fetch and update biological layman comments
+            const assessment = getBiologicalAssessment(selectedDay, rate);
+            document.getElementById('bio-phase-name').innerText = assessment.phase;
+            document.getElementById('layman-headline').innerText = assessment.headline;
+            document.getElementById('layman-desc').innerText = assessment.description;
+
+            // Simple text inserts for translations
+            document.getElementById('layman-sub-rate').innerText = `${rate.toFixed(2)} mm/day`;
+            document.getElementById('layman-sub-growth').innerText = `${rate.toFixed(2)} mm`;
+
+            // Refresh KaTeX formulas with current inputs
+            updateMathFormulas();
+
+            // Refresh Chart.js curves
+            updateChartData();
+        }
+
+        // Initial setup and configuration of Chart.js
+        function setupChart() {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            const dataSets = generateCurveData();
+            const tangentPoints = generateTangentData(selectedDay);
+
+            growthChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dataSets.days,
+                    datasets: [
+                        {
+                            label: 'Pellicle Thickness f(x) (mm)',
+                            data: dataSets.thickness,
+                            borderColor: '#059669', // Emerald 600
+                            borderWidth: 3,
+                            fill: false,
+                            tension: 0.1,
+                            pointRadius: 0,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Tangent Line at Clicked Point (Slope = f\'(x))',
+                            data: tangentPoints.map(p => p.y),
+                            borderColor: '#d97706', // Amber 600
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            fill: false,
+                            pointRadius: 0,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Inspected Point',
+                            data: dataSets.days.map(d => d === parseFloat(selectedDay.toFixed(1)) ? f(d) : null),
+                            borderColor: '#1e293b',
+                            backgroundColor: '#fbbf24', // Amber Indicator dot
+                            pointRadius: 6,
+                            pointHoverRadius: 8,
+                            showLine: false,
+                            yAxisID: 'y'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    onClick: function(e, elements) {
+                        const points = growthChart.getElementsAtEventForMode(e, 'nearest', { intersect: false }, true);
+                        if (points.length) {
+                            const firstPoint = points[0];
+                            const index = firstPoint.index;
+                            const clickedDay = growthChart.data.labels[index];
+                            
+                            // Adjust selector slider and state
+                            selectedDay = clickedDay;
+                            document.getElementById('day-selector').value = clickedDay;
+                            updateUI();
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Fermentation Duration (Days)',
+                                font: {
+                                    weight: 'bold',
+                                    size: 11
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(241, 245, 249, 0.8)'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Cellulose Thickness (mm)',
+                                font: {
+                                    weight: 'bold',
+                                    size: 11
+                                }
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 20,
+                            grid: {
+                                color: 'rgba(241, 245, 249, 0.8)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    size: 10
+                                },
+                                usePointStyle: true
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const datasetLabel = context.dataset.label || '';
+                                    return `${datasetLabel}: ${context.raw} mm`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Fast update logic to feed new arrays into the chart instance
+        function updateChartData() {
+            if (!growthChart) return;
+
+            const curveData = generateCurveData();
+            const tangentData = generateTangentData(selectedDay);
+
+            // Update thickness curve
+            growthChart.data.datasets[0].data = curveData.thickness;
+            growthChart.data.labels = curveData.days;
+
+            // Update tangent line dataset
+            growthChart.data.datasets[1].data = tangentData.map(p => p.y);
+
+            // Find closest index for visual marker point
+            const closestDayStr = parseFloat(selectedDay).toFixed(1);
+            growthChart.data.datasets[2].data = curveData.days.map(d => {
+                return parseFloat(d).toFixed(1) === closestDayStr ? f(parseFloat(d)) : null;
+            });
+
+            // Adjust y-axis bounds dynamic sizing
+            growthChart.options.scales.y.suggestedMax = Math.ceil(L * 1.15);
+
+            growthChart.update('none'); // Update without full layout animation for performance
+        }
+
+        // Set up event hooks for dynamic adjustments
+        function initEvents() {
+            // Slider Parameter Controls
+            document.getElementById('param-L').addEventListener('input', (e) => {
+                L = parseFloat(e.target.value);
+                updateUI();
+            });
+
+            document.getElementById('param-k').addEventListener('input', (e) => {
+                k = parseFloat(e.target.value);
+                updateUI();
+            });
+
+            document.getElementById('param-x0').addEventListener('input', (e) => {
+                x0 = parseFloat(e.target.value);
+                updateUI();
+            });
+
+            // Inspector Selector Slider
+            document.getElementById('day-selector').addEventListener('input', (e) => {
+                selectedDay = parseFloat(e.target.value);
+                updateUI();
+            });
+        }
+
+        // Initialize application on window load
+        window.onload = function() {
+            setupChart();
+            initEvents();
+            updateUI(); // Run standard update loop
+        };
+    </script>
+</body>
+</html>
